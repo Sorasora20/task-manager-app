@@ -1,0 +1,29 @@
+# 依存パッケージ（client / server / bdd すべて対象）
+node_modules/
+
+# ビルド成果物
+dist/
+dist-ssr/
+build/
+
+# Playwright / playwright-bdd の自動生成ファイル・レポート
+.features-gen/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# 環境変数・秘密情報（APIキーやDBパスワードなど）
+.env
+.env.local
+.env.*.local
+
+# ログファイル
+*.log
+npm-debug.log*
+
+# OS・エディタが自動生成する一時ファイル
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

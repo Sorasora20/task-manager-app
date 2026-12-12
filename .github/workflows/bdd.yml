@@ -1,0 +1,49 @@
+name: BDD Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  bdd:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: |
+            client/package-lock.json
+            bdd/package-lock.json
+
+      - name: Install client dependencies
+        working-directory: client
+        run: npm ci
+
+      - name: Install bdd dependencies
+        working-directory: bdd
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: bdd
+        run: npx playwright install --with-deps chromium
+
+      - name: Run BDD tests
+        working-directory: bdd
+        run: npm test
+
+      - name: Upload Playwright report on failure
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: bdd/playwright-report/
+          retention-days: 7
