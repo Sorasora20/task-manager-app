@@ -1,0 +1,84 @@
+name: ユーザーストーリー
+description: 新機能のユーザーストーリーと、要件ワークショップでの具体例・疑問点を整理します
+title: "[US] "
+labels: ["user-story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 使い方
+        1. まずは「ストーリー」と「優先度」を書いて起票します（#1 ユーザーストーリー選定）。
+        2. 実装前に「ルールと具体例」「疑問点」を追記して仕様を固めます（#2 要件ワークショップ）。
+        3. 疑問点が解消したら `bdd/features/` へ `.feature` ファイルとして定式化します（#3 定式化）。
+
+  - type: textarea
+    id: story
+    attributes:
+      label: ユーザーストーリー
+      description: 「誰が・何を・なぜ」の形式で、機能の価値を記述します。
+      placeholder: |
+        - **〜として（誰が）**: タスクを管理したいユーザーとして
+        - **〜したい（何を）**: 新しいタスクをタイトル付きで登録できるようにしたい
+        - **〜のため（なぜ）**: やるべきことを忘れずに記録するため
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 優先度
+      options:
+        - 高（Must）
+        - 中（Should）
+        - 低（Could）
+    validations:
+      required: true
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: ルールと具体例（要件ワークショップ）
+      description: 実例マッピングのように、ビジネスルールと具体的な入出力の例を箇条書きで洗い出します。
+      placeholder: |
+        ### ルール1: タイトルは必須
+        - 「牛乳を買う」と入力して追加すると、未完了タスクとして一覧に表示される
+        - タイトルが空のまま追加しようとすると、エラーになり登録されない
+        - スペースのみの入力も空として扱う
+
+        ### ルール2: 期限日は任意
+        - 期限日を指定せずに追加できる
+        - 期限日を指定すると、タスク一覧に日付が表示される
+    validations:
+      required: false
+
+  - type: textarea
+    id: questions
+    attributes:
+      label: 疑問点・未決定事項
+      description: 定式化（.feature作成）の前に決めておくべき曖昧な点をリストアップします。
+      placeholder: |
+        - [ ] タイトルの最大文字数は何文字にするか？（案：100文字）
+        - [ ] 過去の日付を期限日に設定できるか？
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 関連Issue・補足（画面イメージなど）
+      description: 仕様変更の元になった過去Issue番号（例：#1）や、画面メモ・スクショがあれば貼り付けます。
+      placeholder: |
+        - 関連Issue: #
+        - 補足: 入力欄で Enter キーを押しても追加できるようにする
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: readiness
+    attributes:
+      label: 定式化（#3）へ進む前のチェック
+      description: すべて満たしたら `bdd/features/` のシナリオ作成に進みます。
+      options:
+        - label: 疑問点・未決定事項がすべて解消されている
+        - label: 正常系だけでなく、境界値やエラー系の具体例も洗い出されている
+        - label: 用語の揺れがない（必要に応じて用語集を更新した）
