@@ -14,7 +14,9 @@ const getTaskTitles = (page: Page) =>
   getTaskItems(page).getByTestId('task-title');
 const getEditButtonForTask = (page: Page, taskTitle: string) =>
   getTaskItems(page)
-    .filter({ has: getTaskTitles(page).getByText(taskTitle, { exact: true }) })
+    .filter({
+      has: page.getByTestId('task-title').getByText(taskTitle, { exact: true }),
+    })
     .getByRole('button', { name: '編集' });
 const getEditModal = (page: Page) => page.getByRole('dialog');
 const getEditTitleInput = (page: Page) => getEditModal(page).getByRole('textbox');
