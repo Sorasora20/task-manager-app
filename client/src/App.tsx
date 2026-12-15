@@ -1,34 +1,35 @@
 import { useState, type SubmitEvent } from 'react';
-import { validateTaskTitle } from './domain/validateTaskTitle';
+import { Task } from './domain/models/Task';
+import { EditTaskModal } from './components/task/EditTaskModal';
 import styles from './App.module.css';
-
-type Task = {
-  id: string;
-  title: string;
-};
 
 function App() {
   const [input, setInput] = useState('');
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const result = validateTaskTitle(input);
-    if (!result.ok) {
-      setError(result.error);
+    try {
+      const newTask: Task = Task.create({
+        title: input,
+      });
+
+      setTasks((prev) => [newTask, ...prev]);
+      setInput('');
+      setError(null);
+    } catch (err) {
+      setError((err as Error).message);
       return;
     }
+  };
 
-    const newTask: Task = {
-      id: crypto.randomUUID(),
-      title: result.value,
-    };
-
-    setTasks((prev) => [newTask, ...prev]);
-    setInput('');
-    setError(null);
+  const handleUpdateTask = (updatedTask: Task) => {
+    setTasks((prev) =>
+      prev.map((task) => (task.id === updatedTask.id ? updatedTask : task))
+    );
   };
 
   return (
@@ -51,11 +52,28 @@ function App() {
         </p>
       )}
 
-      <ul aria-label="タスク一覧">
+      <ul aria-label="タスク一覧" className={styles.taskList}>
         {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <li key={task.id}>
+            <span data-testid="task-title">{task.title}</span>
+            <button type="button" onClick={() => { 
+                setError(null);
+                setEditingTask(task);
+              }}
+            >
+              編集
+            </button>
+          </li>
         ))}
       </ul>
+
+      {editingTask && (
+        <EditTaskModal
+          task={editingTask}
+          onSave={handleUpdateTask}
+          onClose={() => setEditingTask(null)}
+        />
+      )}
     </main>
   );
 }
