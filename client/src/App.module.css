@@ -19,3 +19,9 @@
   font-size: 0.875rem;
   margin-top: 0.5rem;
 }
+
+.taskList {
+  list-style: none;
+  padding-left: 0;
+  margin: 0; /* 必要に応じて上下の余白もリセット */
+}
