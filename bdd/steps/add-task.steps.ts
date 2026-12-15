@@ -12,6 +12,8 @@ const getTaskInput = (page: Page) => page.getByPlaceholder('タスクを入力')
 const getAddButton = (page: Page) => page.getByRole('button', { name: '追加' });
 const getTaskItems = (page: Page) =>
   page.getByRole('list', { name: 'タスク一覧' }).getByRole('listitem');
+const getTaskTitles = (page: Page) =>
+  getTaskItems(page).getByTestId('task-title');
 const getErrorAlert = (page: Page) => page.getByRole('alert');
 
 // --- Given ---
@@ -23,7 +25,7 @@ Given('タスク管理ページを開いている', async ({ page }) => {
 Given('タスク一覧に {string} が表示されている', async ({ page }, taskTitle: string) => {
   await getTaskInput(page).fill(taskTitle);
   await getAddButton(page).click();
-  await expect(getTaskItems(page).filter({ hasText: taskTitle })).toBeVisible();
+  await expect(getTaskTitles(page).filter({ hasText: taskTitle })).toHaveText(taskTitle);
 });
 
 // --- When ---
@@ -61,18 +63,18 @@ When(
 // --- Then ---
 
 Then('タスク一覧に {string} が表示される', async ({ page }, taskTitle: string) => {
-  await expect(getTaskItems(page).filter({ hasText: taskTitle })).toBeVisible();
+  await expect(getTaskTitles(page).filter({ hasText: taskTitle })).toHaveText(taskTitle);
 });
 
 Then('タスク一覧の先頭に {string} が表示される', async ({ page }, taskTitle: string) => {
-  await expect(getTaskItems(page).first()).toHaveText(taskTitle);
+  await expect(getTaskTitles(page).first()).toHaveText(taskTitle);
 });
 
 Then('タスク一覧にそのタスクが表示される', async ({ page, ctx }) => {
   if (!ctx.lastGeneratedTitle) {
     throw new Error('直前に生成されたタイトルが ctx に保存されていません');
   }
-  await expect(getTaskItems(page).filter({ hasText: ctx.lastGeneratedTitle })).toBeVisible();
+  await expect(getTaskTitles(page).filter({ hasText: ctx.lastGeneratedTitle })).toHaveText(ctx.lastGeneratedTitle);
 });
 
 Then('エラーメッセージ {string} が表示される', async ({ page }, message: string) => {
