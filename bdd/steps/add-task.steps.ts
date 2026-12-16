@@ -22,7 +22,7 @@ Given('タスク管理ページを開いている', async ({ page }) => {
   await page.goto('/');
 });
 
-Given('タスク一覧に {string} が表示されている', async ({ page }, taskTitle: string) => {
+Given('タスク一覧に {string} が登録されている', async ({ page }, taskTitle: string) => {
   await getTaskInput(page).fill(taskTitle);
   await getAddButton(page).click();
   await expect(getTaskTitles(page).filter({ hasText: taskTitle })).toHaveText(taskTitle);

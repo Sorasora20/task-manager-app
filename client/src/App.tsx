@@ -1,6 +1,7 @@
 import { useState, type SubmitEvent } from 'react';
 import { Task } from './domain/models/Task';
 import { EditTaskModal } from './components/task/EditTaskModal';
+import { DeleteTaskModal } from './components/task/DeleteTaskModal';
 import styles from './App.module.css';
 
 function App() {
@@ -8,6 +9,7 @@ function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [deletingTask, setDeletingTask] = useState<Task | null>(null);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,6 +33,11 @@ function App() {
       prev.map((task) => (task.id === updatedTask.id ? updatedTask : task))
     );
   };
+
+  const handleDeleteTask = (taskToDelete: Task) => {
+    setTasks((prev) => prev.filter((task) => task.id !== taskToDelete.id));
+    setDeletingTask(null);
+  }
 
   return (
     <main className={styles.container}>
@@ -63,6 +70,13 @@ function App() {
             >
               編集
             </button>
+            <button type="button" onClick={() => { 
+                setError(null);
+                setDeletingTask(task);
+              }}
+            >
+              削除
+            </button>
           </li>
         ))}
       </ul>
@@ -72,6 +86,14 @@ function App() {
           task={editingTask}
           onSave={handleUpdateTask}
           onClose={() => setEditingTask(null)}
+        />
+      )}
+
+      {deletingTask && (
+        <DeleteTaskModal
+          task={deletingTask}
+          onDelete={() => handleDeleteTask(deletingTask)}
+          onClose={() => setDeletingTask(null)}
         />
       )}
     </main>
