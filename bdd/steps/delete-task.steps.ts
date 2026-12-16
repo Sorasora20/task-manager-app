@@ -19,10 +19,11 @@ const getConfirmButton = (page: Page) =>
 
 const getCancelButton = (page: Page) =>
   getDeleteModal(page).getByRole('button', { name: 'キャンセル' });
+const getTaskInput = (page: Page) => page.getByPlaceholder('タスクを入力');
 
 // 前提データ作成用ヘルパー（アプリのタスク追加UIに合わせて調整してください）
 const addTask = async (page: Page, taskTitle: string) => {
-  await page.getByRole('textbox', { name: 'タスク名' }).fill(taskTitle);
+  await getTaskInput(page).fill(taskTitle);
   await page.getByRole('button', { name: '追加' }).click();
 };
 
