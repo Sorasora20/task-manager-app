@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "cuke-dedup": "^0.20.0",
+    "gplint": "^2.6.2"
+  }
+}

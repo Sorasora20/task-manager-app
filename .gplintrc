@@ -1,0 +1,5 @@
+{
+  "no-unnamed-features": "error",
+  "no-unnamed-scenarios": "error",
+  "no-unused-variables": "warn"
+}
