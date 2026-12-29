@@ -6,7 +6,7 @@
   "scripts": {
     "test": "bddgen && playwright test",
     "test:ui": "bddgen && playwright test --ui",
-    "lint:gherkin": "gplint features",
+    "lint:gherkin": "gplint -c ../.gplintrc features",
     "lint:steps": "cuke-dedup .",
     "lint:bdd": "npm run lint:gherkin && npm run lint:steps"
   },
