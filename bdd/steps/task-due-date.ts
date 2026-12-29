@@ -37,7 +37,7 @@ function resolveTitleInput(label: string): string {
     case '半角スペース':
       return ' ';
     case '全角スペース':
-      return ' ';
+      return '　';
     case '100文字のタイトル':
       return TITLE_100;
     case '101文字のタイトル':
@@ -58,8 +58,13 @@ async function addTaskViaUI(page: Page, title: string, dueDate?: string) {
 }
 
 function getTaskItemByTitle(page: Page, title: string) {
+  // 正規表現の特殊文字（. * + ? など）が title に含まれる場合に備えてエスケープする
+  const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
   return page.locator(SELECTORS.taskItem).filter({
-    has: page.locator(SELECTORS.taskTitle, { hasText: title }),
+    has: page.locator(SELECTORS.taskTitle, {
+      hasText: new RegExp(`^\\s*${escapedTitle}\\s*$`),
+    }),
   });
 }
 
@@ -67,13 +72,9 @@ function getTaskItemByTitle(page: Page, title: string) {
 // Given（前提）
 // =========================================================================
 
-Given('タスク管理ページを開いている', async ({ page }) => {
-  await page.goto('/');
-});
-
 Given('タイトル {string} のタスクが登録されている', async ({ page }, title: string) => {
   await page.goto('/');
-  await addTaskViaUI(page, title);
+  await addTaskViaUI(page, title, '2024-12-31');
   await expect(getTaskItemByTitle(page, title)).toBeVisible();
 });
 
@@ -168,11 +169,6 @@ When('Escapeキーを押す', async ({ page }) => {
 // Then（検証）
 // =========================================================================
 
-Then('タスク一覧の先頭に {string} が表示される', async ({ page }, title: string) => {
-  const firstTitle = page.locator(SELECTORS.taskItem).first().locator(SELECTORS.taskTitle);
-  await expect(firstTitle).toHaveText(title);
-});
-
 Then('タスク一覧の先頭に 100文字のタイトル が表示される', async ({ page }) => {
   const firstTitle = page.locator(SELECTORS.taskItem).first().locator(SELECTORS.taskTitle);
   await expect(firstTitle).toHaveText(TITLE_100);
@@ -246,24 +242,9 @@ Then(
   },
 );
 
-Then(
-  'タスク {string} の締め切り日は {string} のままである',
-  async ({ page }, title: string, expectedDate: string) => {
-    const dueDateLocator = getTaskItemByTitle(page, title).locator(SELECTORS.taskDueDate);
-    await expect(dueDateLocator).toBeVisible();
-    await expect(dueDateLocator).toHaveText(expectedDate);
-  },
-);
-
 Then('タスク {string} に締め切り日は表示されない', async ({ page }, title: string) => {
   const dueDateLocator = getTaskItemByTitle(page, title).locator(SELECTORS.taskDueDate);
   await expect(dueDateLocator).toBeHidden();
-});
-
-Then('エラーメッセージ {string} が表示される', async ({ page }, message: string) => {
-  const errorLocator = page.locator(SELECTORS.formError);
-  await expect(errorLocator).toBeVisible();
-  await expect(errorLocator).toHaveText(message);
 });
 
 Then('編集画面にエラーメッセージ {string} が表示される', async ({ page }, message: string) => {

@@ -91,12 +91,8 @@ Then('編集モーダルは閉じられない', async ({ page }) => {
   await expect(getEditModal(page)).toBeVisible();
 });
 
-Then('タスク一覧のタイトルが {string} に変更されている', async ({ page }, expectedTitle: string) => {
-  await expect(getTaskTitles(page).filter({ hasText: expectedTitle })).toHaveText(expectedTitle);
-});
-
 Then(
-  'タスク一覧のタイトルが {string} のまま表示されている',
+  /^タスク一覧のタイトルが "([^"]+)" (?:に変更されている|のまま表示されている)$/,
   async ({ page }, expectedTitle: string) => {
     await expect(getTaskTitles(page).filter({ hasText: expectedTitle })).toHaveText(expectedTitle);
   }
