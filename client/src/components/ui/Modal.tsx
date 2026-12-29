@@ -4,10 +4,11 @@ import styles from './Modal.module.css';
 type ModalProps = {
   title: string;
   onClose: () => void;
+  'data-testid'?: string;
   children: ReactNode;
 };
 
-export function Modal({ title, onClose, children }: ModalProps) {
+export function Modal({ title, onClose, 'data-testid': dataTestId, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -32,6 +33,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
       ref={dialogRef}
       className={styles.modal}
       aria-labelledby={titleId}
+      data-testid={dataTestId}
       onCancel={(e) => {
         // Escキー押下時はブラウザ標準で閉じず、親の state 更新に任せる
         e.preventDefault();

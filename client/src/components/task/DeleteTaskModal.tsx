@@ -12,7 +12,7 @@ export function DeleteTaskModal({ task, onDelete, onClose }: DeleteTaskModalProp
 return (
     <Modal title="タスクの削除" onClose={onClose}>
       <div className={styles.modalMessage}>
-        <p>「{task.title}」を削除します。よろしいですか？</p>
+        <p>「{task.title}{task.dueDate && ` (${task.getFormattedDueDate()})` }」を削除します。よろしいですか？</p>
       </div>
 
       <div className={styles.modalActions}>

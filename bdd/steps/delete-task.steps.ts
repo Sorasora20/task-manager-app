@@ -119,19 +119,12 @@ Then(
   }
 );
 
-Then(
-  'タスク一覧に {string} が表示されている',
-  async ({ page }, taskTitle: string) => {
-    await expect(getTaskItemsByTitle(page, taskTitle)).toHaveCount(1);
-  }
-);
-
 Then('確認モーダルが閉じている', async ({ page }) => {
   await expect(getDeleteModal(page)).not.toBeVisible();
 });
 
 Then(
-  'タスク一覧に {string} が 1 件表示されている',
+  'タスク一覧に {string} が1件表示されている',
   async ({ page }, taskTitle: string) => {
     await expect(getTaskItemsByTitle(page, taskTitle)).toHaveCount(1);
   }

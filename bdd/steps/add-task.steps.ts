@@ -62,8 +62,10 @@ When(
 
 // --- Then ---
 
-Then('タスク一覧に {string} が表示される', async ({ page }, taskTitle: string) => {
-  await expect(getTaskTitles(page).filter({ hasText: taskTitle })).toHaveText(taskTitle);
+Then('タスク一覧に {string} が1件表示される', async ({ page }, taskTitle: string) => {
+  const matchedTitles = getTaskTitles(page).filter({ hasText: taskTitle });
+  await expect(matchedTitles).toHaveCount(1);
+  await expect(matchedTitles).toHaveText(taskTitle);
 });
 
 Then('タスク一覧の先頭に {string} が表示される', async ({ page }, taskTitle: string) => {

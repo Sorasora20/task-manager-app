@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "bddgen && playwright test",
-    "test:ui": "bddgen && playwright test --ui"
+    "test:ui": "bddgen && playwright test --ui",
+    "lint:gherkin": "gplint features",
+    "lint:steps": "cuke-dedup .",
+    "lint:bdd": "npm run lint:gherkin && npm run lint:steps"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +17,8 @@
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "cuke-dedup": "^0.21.0",
+    "gplint": "^2.6.2",
     "playwright-bdd": "^9.2.1",
     "typescript": "^7.0.2"
   }
