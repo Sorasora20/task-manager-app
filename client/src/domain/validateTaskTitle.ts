@@ -1,7 +1,7 @@
 export const MAX_TASK_TITLE_LENGTH = 100;
 
 export type ValidationResult =
-  | { ok: true; value: string }
+  | { ok: true; value?: string }
   | { ok: false; error: string };
 
 export function validateTaskTitle(rawTitle: string): ValidationResult {
