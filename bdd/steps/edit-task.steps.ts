@@ -7,6 +7,28 @@ const BLANK_INPUT_MAP: Record<string, string> = {
   全角スペース: ' ',
 };
 
+const SELECTORS = {
+  // 追加フォーム
+  taskInput: '[data-testid="task-input"]',
+  dueDateInput: '[data-testid="due-date-input"]',
+  addButton: '[data-testid="add-task-button"]',
+  formError: '[data-testid="error-message"]',
+
+  // タスク一覧
+  taskItem: '[data-testid="task-item"]',
+  taskTitle: '[data-testid="task-title"]',
+  taskDueDate: '[data-testid="task-due-date"]',
+  editButton: '[data-testid="edit-task-button"]',
+
+  // 編集モーダル
+  editModal: '[data-testid="edit-task-modal"]',
+  editTitleInput: '[data-testid="edit-task-title-input"]',
+  editDueDateInput: '[data-testid="edit-task-due-date-input"]',
+  saveButton: '[data-testid="save-task-button"]',
+  cancelButton: '[data-testid="cancel-edit-button"]',
+  editError: '[data-testid="edit-error-message"]',
+};
+
 // 画面要素のロケータ（UI変更時の修正箇所をここに集約）
 const getTaskItems = (page: Page) =>
   page.getByRole('list', { name: 'タスク一覧' }).getByRole('listitem');
@@ -19,7 +41,8 @@ const getEditButtonForTask = (page: Page, taskTitle: string) =>
     })
     .getByRole('button', { name: '編集' });
 const getEditModal = (page: Page) => page.getByRole('dialog');
-const getEditTitleInput = (page: Page) => getEditModal(page).getByRole('textbox');
+const getEditTitleInput = (page: Page) => getEditModal(page).getByTestId('edit-task-title-input');
+const getEditDueDateInput = (page: Page) => getEditModal(page).getByTestId('edit-task-due-date-input');
 const getSaveButton = (page: Page) => getEditModal(page).getByRole('button', { name: '保存' });
 const getCancelButton = (page: Page) =>
   getEditModal(page).getByRole('button', { name: 'キャンセル' });

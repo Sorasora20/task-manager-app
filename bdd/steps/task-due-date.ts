@@ -74,7 +74,7 @@ function getTaskItemByTitle(page: Page, title: string) {
 
 Given('タイトル {string} のタスクが登録されている', async ({ page }, title: string) => {
   await page.goto('/');
-  await addTaskViaUI(page, title, '2024-12-31');
+  await addTaskViaUI(page, title, '');
   await expect(getTaskItemByTitle(page, title)).toBeVisible();
 });
 
